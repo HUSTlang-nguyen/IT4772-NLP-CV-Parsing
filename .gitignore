@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+.local-python
+.env
+.env.*
+node_modules/
+dist/
+/2_data_result/checkpoints/backbones/
+/2_data_result/datasets/resume-parsing-vision/*.parquet
+/2_data_result/results/*/progress.pt
+/2_data_result/results/*/checkpoint_*/

@@ -1,0 +1,14 @@
+{
+  "protocol": {
+    "manifest_sha256": "7f95fe4e006052d35145bb6bfda4f1034fb05e53190b3179cdb0b6d46a15a65b",
+    "adapter_sha256": "af1c669827e12e2e251f60d4a3a5516b2b49f04274cb9bac1d7675d812e362c4",
+    "base_revision": "c58f4eb0888f3eef2be7a5e9b093476b27f4af51",
+    "base_precision": "fp16",
+    "direct_batch": 1,
+    "direct_max_generated_tokens": 2048,
+    "ocr_max_generated_tokens": 768,
+    "ocr_region_batch": 9
+  },
+  "peak_allocated_gib": 2.131209373474121,
+  "peak_reserved_gib": 2.306640625
+}

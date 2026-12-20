@@ -1,0 +1,26 @@
+[
+  {
+    "file": "01-classic.pdf",
+    "dataset_id": "r00201",
+    "dataset_split": "validation",
+    "layout": "classic",
+    "pages": 1,
+    "sha256": "8564f8e5410a70f8aedec4ca660f8c3167ac25344dc2c261404bd504e062f49e"
+  },
+  {
+    "file": "02-sidebar.pdf",
+    "dataset_id": "r00045",
+    "dataset_split": "validation",
+    "layout": "sidebar",
+    "pages": 1,
+    "sha256": "0485434f732b1bb8a228b7e3c12813ac024d5a2070371ead394a329fd4ebc3fb"
+  },
+  {
+    "file": "03-two-column.pdf",
+    "dataset_id": "r00076",
+    "dataset_split": "validation",
+    "layout": "two_column",
+    "pages": 1,
+    "sha256": "69698a87edcecafed7a90559d199fc7cb740f0b42f440e02cb37e80d2e434ddb"
+  }
+]

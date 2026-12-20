@@ -1,0 +1,11 @@
+transformers==5.17.0
+accelerate==1.13.0
+peft==0.19.1
+bitsandbytes==0.50.2
+PyMuPDF==1.27.2.2
+Pillow==13.0.0
+numpy==2.4.6
+pyarrow==26.0.1
+matplotlib==3.11.2
+jsonschema==4.26.0
+huggingface-hub==1.33.0

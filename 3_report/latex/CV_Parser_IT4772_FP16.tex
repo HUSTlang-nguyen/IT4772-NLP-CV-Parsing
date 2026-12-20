@@ -1,0 +1,492 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\IfFontExistsTF{TeX Gyre Termes}{\setmainfont{TeX Gyre Termes}}{\setmainfont{Tinos}}}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[left=2.25cm,right=2.05cm,top=1.8cm,bottom=1.8cm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{array,tabularx,multirow}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={CV Parser -- Trích xuất thông tin CV tiếng Anh},pdfsubject={IT4772 -- Trích xuất thông tin từ CV PDF}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.14}
+\arrayrulecolor{black!18}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\newcommand{\tablehead}[1]{\textbf{#1}}
+\newcommand{\reportpage}{\newpage}
+\newcommand{\taskpart}[1]{\par\medskip\noindent\textbf{#1}\par\nobreak\smallskip}
+\newcommand{\figcap}[1]{\begin{center}\small\itshape #1\end{center}}
+\AtBeginDocument{\fontsize{11.5}{13.5}\selectfont}
+\usepackage{fancyhdr}
+\setlength{\headheight}{16pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small XỬ LÝ NGÔN NGỮ TỰ NHIÊN}
+\fancyhead[R]{\small Báo cáo -- CV Parser tiếng Anh}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyhead[L]{\small XỬ LÝ NGÔN NGỮ TỰ NHIÊN}\fancyhead[R]{\small Báo cáo -- CV Parser tiếng Anh}\fancyfoot[C]{\thepage}}
+\renewcommand{\contentsname}{MỤC LỤC}
+\renewcommand{\refname}{Tài liệu tham khảo}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+\setcounter{tocdepth}{2}
+\input{benchmark_numbers.tex}
+\input{cover_info.tex}
+\newcommand{\tabcap}[1]{\par\smallskip{\centering\small\itshape #1\par}\smallskip}
+\newcommand{\sourcefile}[1]{\path{#1}}
+
+\begin{document}
+
+% Trang bìa
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\begin{tikzpicture}[remember picture,overlay]
+\draw[line width=1.6pt] ([xshift=2.0cm,yshift=-2.0cm]current page.north west) rectangle ([xshift=-1.8cm,yshift=2.0cm]current page.south east);
+\draw[line width=0.5pt] ([xshift=2.15cm,yshift=-2.15cm]current page.north west) rectangle ([xshift=-1.95cm,yshift=2.15cm]current page.south east);
+\end{tikzpicture}\par
+\centering
+\vspace*{0.6cm}
+{\large ĐẠI HỌC BÁCH KHOA HÀ NỘI\par}
+{\large\bfseries TRƯỜNG CÔNG NGHỆ THÔNG TIN VÀ TRUYỀN THÔNG\par}
+\vspace{1.0cm}
+\includegraphics[width=2.6cm]{logoBK.png}\par
+\vspace{1.4cm}
+{\LARGE\bfseries BÁO CÁO BÀI TẬP LỚN\par}
+\vspace{0.4cm}
+{\large HỌC PHẦN XỬ LÝ NGÔN NGỮ TỰ NHIÊN (IT4772)\par}
+\vspace{1.6cm}
+{\LARGE\bfseries CV PARSER TIẾNG ANH\par}
+\vspace{0.2cm}
+{\Large\bfseries So sánh PaddleOCR-VL, GLM-OCR và Gemini\par}
+\vspace{1.35cm}
+\begin{minipage}{0.62\textwidth}
+\setlength{\parskip}{0pt}
+\raggedright
+\textbf{Nhóm sinh viên thực hiện}\par\smallskip
+{\renewcommand{\arraystretch}{1.26}
+\setlength{\tabcolsep}{9pt}
+\begin{tabularx}{\linewidth}{|Y|>{\centering\arraybackslash}p{3.15cm}|}
+\hline
+\rowcolor{black!8}\textbf{Thành viên} & \textbf{Mã sinh viên} \\ \hline
+\StudentOne & \StudentIDOne \\ \hline
+\StudentTwo & \StudentIDTwo \\ \hline
+\StudentThree & \StudentIDThree \\ \hline
+\StudentFour & \StudentIDFour \\ \hline
+\end{tabularx}}\par
+\medskip
+\textbf{Giảng viên hướng dẫn}\par\smallskip
+\AdvisorOne\par
+\AdvisorTwo\par
+\end{minipage}\par
+\vfill
+{\large Hà Nội, 12/2026\par}
+\vspace*{0.8cm}
+\end{titlepage}
+
+% Mục lục
+\hypersetup{pageanchor=true}
+\setcounter{page}{1}
+\tableofcontents
+\clearpage
+
+
+
+% Trang 3. Ký hiệu và tóm tắt
+\begin{center}\textbf{DANH MỤC TỪ VIẾT TẮT}\end{center}
+{\small
+\begin{tabularx}{\linewidth}{|L{2.0cm}|L{6.0cm}|Y|}
+\hline
+\rowcolor{black!8}\textbf{Viết tắt}&\textbf{Thuật ngữ tiếng Anh}&\textbf{Ý nghĩa}\\\hline
+CV & Curriculum Vitae & Hồ sơ học vấn, kinh nghiệm và kỹ năng.\\\hline
+OCR & Optical Character Recognition & Nhận dạng chữ trong ảnh.\\\hline
+VLM & Vision--Language Model & Mô hình xử lý đồng thời hình ảnh và văn bản.\\\hline
+API & Application Programming Interface & Giao diện gọi một dịch vụ từ chương trình.\\\hline
+JSON & JavaScript Object Notation & Định dạng kết quả trích xuất có cấu trúc.\\\hline
+SFT & Supervised Fine-Tuning & Tinh chỉnh trên dữ liệu có nhãn.\\\hline
+LoRA & Low-Rank Adaptation & Cập nhật tham số bằng ma trận hạng thấp.\\\hline
+QLoRA & Quantized Low-Rank Adaptation & LoRA trên mô hình nền lượng tử hóa.\\\hline
+NF4 & 4-bit NormalFloat & Biểu diễn trọng số nền 4 bit.\\\hline
+VRAM & Video Random Access Memory & Bộ nhớ trên GPU.\\\hline
+\end{tabularx}}
+\medskip
+\begin{center}\textbf{TÓM TẮT}\end{center}
+Bài tập nghiên cứu bài toán trích xuất 11 trường từ hồ sơ xin việc ngành công nghệ thông tin bằng tiếng Anh. Đầu vào là một CV PDF có thể chứa nhiều trang và có bố cục một cột, cột bên hoặc hai cột. Đầu ra là một đối tượng JSON chung cho thông tin liên hệ, giới thiệu, kỹ năng, dự án, chứng chỉ, ngoại ngữ, học vấn và kinh nghiệm. Mục tiêu thực nghiệm là đo chất lượng và chi phí vận hành của hai phương án tự chạy so với một dịch vụ API.
+
+PaddleOCR-VL~1.5 và GLM-OCR được tinh chỉnh có giám sát bằng LoRA, với trọng số nền FP16 khi huấn luyện và suy luận. Hai mô hình dùng cùng 850 CV huấn luyện và một epoch. Pipeline nhận PDF, OCR theo vùng, dựng các trường và kiểm tra JSON. Gemini 3.5 Flash-Lite là tham chiếu qua API có lược đồ đầu ra.
+
+Trên 75 PDF tiếng Anh, micro-F1 pipeline đạt \textbf{\PaddleF\%} với PaddleOCR-VL~1.5 và \textbf{\GlmF\%} với GLM-OCR. Chênh lệch là \PipelineGap{} điểm phần trăm, với khoảng bootstrap 95\% từ \PipelineCI{}. Gemini đạt \GemF\% trong phép chấm riêng của dịch vụ. Tập tài liệu tổng hợp từng được rà soát khi phát triển pipeline, nên kết quả phản ánh bộ đánh giá này.
+
+\textbf{Từ khóa.} CV parsing, trích xuất thông tin, GLM-OCR, PaddleOCR-VL, Gemini, LoRA FP16.
+
+\reportpage
+% Trang 4. Bài toán và lược đồ
+\section{Bài toán và dữ liệu}
+\subsection{Phát biểu bài toán}
+Một CV PDF thường trình bày nhiều loại thông tin cùng lúc. Họ tên và địa chỉ là giá trị đơn. Kỹ năng là danh sách các mục. Học vấn và kinh nghiệm là các danh sách có cấu trúc, trong đó mỗi bản ghi phải giữ đúng mối liên hệ giữa tổ chức, chức danh hoặc bằng cấp, thời gian, và mô tả. CV nhiều trang hoặc nhiều cột cần bảo toàn thứ tự đọc theo ngữ cảnh. Việc ghép mô tả từ hai công việc có thể tạo JSON hợp lệ nhưng sai thông tin.
+
+Gọi $D=(p_1,\ldots,p_m)$ là tài liệu gồm $m$ trang theo thứ tự, và $f(D)$ là phép ánh xạ sang đối tượng JSON. Hệ thống cần lấy nội dung có trong CV, giữ nguyên tên riêng và mô tả, chuẩn hóa các mốc thời gian theo lược đồ, đồng thời biểu diễn dữ liệu thiếu một cách nhất quán. ResumeBench mô tả vấn đề tương tự ở phạm vi nhiều ngành và nhiều ngôn ngữ \cite{resumebench}. Trong bài tập này, tập thử tập trung vào CV IT tiếng Anh để khảo sát ba cách triển khai trên cùng một đầu vào.
+
+\subsection{Lược đồ 11 trường}
+\tabcap{Bảng 1. Các nhóm trường dùng chung cho ba phương án.}
+{\small
+\begin{tabularx}{\linewidth}{|L{2.7cm}|L{5.2cm}|Y|}
+\hline
+\rowcolor{black!8}\textbf{Nhóm} & \textbf{Khóa JSON} & \textbf{Quy ước giá trị}\\\hline
+Giá trị đơn & \texttt{full\_name, email, phone, address, professional\_summary} & Chuỗi hoặc \texttt{null}.\\\hline
+Danh sách tên & \texttt{skills, projects, certifications, languages} & Mảng chuỗi, dùng \texttt{[]} nếu thiếu.\\\hline
+Học vấn & \texttt{education} & Mảng bản ghi có \texttt{school, degree, major, start\_date, end\_date}. Mốc thời gian theo năm.\\\hline
+Kinh nghiệm & \texttt{experience} & Mảng bản ghi có \texttt{company, title, start\_date, end\_date, description}. Mốc thời gian theo năm và tháng.\\\hline
+\end{tabularx}
+}\par\smallskip
+
+Ví dụ, một công việc bắt đầu vào tháng 3 năm 2022 và vẫn tiếp diễn có \texttt{start\_date} bằng \texttt{2022-03} và \texttt{end\_date} bằng \texttt{null}. Một CV thiếu mục dự án có \texttt{projects} bằng \texttt{[]}. Hai trường hợp này là giá trị hợp lệ theo schema, đồng thời bộ chấm chỉ tính đúng các giá trị có trong nhãn.
+
+Các bài toán nhỏ bên trong một CV đòi hỏi tín hiệu khác nhau. Điện thoại có mẫu ký tự rõ. Kỹ năng và chứng chỉ dựa vào cách phân tách mục. Mô tả và kinh nghiệm phụ thuộc nhiều hơn vào thứ tự dòng và vào khả năng chép đủ văn bản dài. Vì vậy, báo cáo sử dụng cả điểm tổng, điểm theo trường và phép khớp riêng ở cấp thuộc tính.
+
+\reportpage
+% Trang 5. Dữ liệu và nguồn gốc
+\subsection{Nguồn và phân chia dữ liệu}
+Resume Parsing Vision cung cấp ảnh từng trang và JSON nhãn cho CV IT tiếng Anh tổng hợp \cite{resumevision}. Nhóm dùng ba tập chính thức theo revision \texttt{3c254be39d45f69c6e20bfb325b4e6ccb3b5e393}. Hai lượt tinh chỉnh đọc đúng các mã train theo cùng thứ tự sau khi xáo trộn bằng seed 42. Ba tập không trùng mã. Các trang của một CV đi cùng nhau thành một mẫu huấn luyện.
+
+\tabcap{Bảng 2. Cách sử dụng dữ liệu theo tập.}
+{\small
+\begin{tabularx}{\linewidth}{|L{3.0cm}|r|Y|}
+\hline
+\rowcolor{black!8}\textbf{Tập}&\textbf{Số CV}&\textbf{Vai trò}\\\hline
+Train & 850 & Cặp ảnh và JSON đích để cập nhật adapter.\\\hline
+Validation & 75 & Đo loss trên ảnh gốc sau khi hoàn tất huấn luyện.\\\hline
+Test & 75 & PDF ảnh dùng để chấm cùng 11 trường cho cả ba phương án.\\\hline
+\end{tabularx}
+}\par\smallskip
+
+Nhãn gốc được ánh xạ về lược đồ chung. Ví dụ, họ và tên ghép thành \texttt{full\_name}, \texttt{about} ánh xạ sang \texttt{professional\_summary}, và danh sách chứng chỉ giữ tên chứng chỉ. Học vấn và kinh nghiệm giữ các thuộc tính cần cho phép so khớp từng bản ghi. Các quy tắc chuẩn hóa được áp dụng nhất quán cho cả lúc tạo nhãn huấn luyện lẫn lúc chấm.
+
+\subsection{Bộ PDF đánh giá}
+Bộ test gồm 75 CV từ split test tiếng Anh, dàn lại thành PDF ảnh 150 DPI. Có 13 tài liệu một trang và 62 tài liệu hai trang, tổng cộng 137 trang. Ba dạng bố cục gồm 30 CV kiểu cổ điển, 23 CV có cột bên và 22 CV hai cột. Nhãn ghép bằng mã CV. SHA-256 của từng PDF và danh sách mã test được đối chiếu khi chạy và chấm đối chứng.
+
+\tabcap{Bảng 3. Đặc điểm của PDF đánh giá.}
+{\small
+\begin{tabularx}{\linewidth}{|Y|r|Y|}
+\hline
+\rowcolor{black!8}\textbf{Đặc điểm} & \textbf{Số CV} & \textbf{Ý nghĩa khi phân tích}\\\hline
+Một trang & 13 & Các mục nằm trong một ảnh.\\\hline
+Hai trang & 62 & Cần giữ thứ tự trang và liên kết giữa các mục.\\\hline
+Bố cục cổ điển / cột bên / hai cột & 30 / 23 / 22 & Trật tự dòng và độ rộng vùng chữ thay đổi.\\\hline
+\end{tabularx}
+}\par\smallskip
+
+Các CV này có nguồn tổng hợp. Việc kiểm soát bố cục và dữ liệu tham chiếu làm phép so sánh theo từng hồ sơ có thể tái lập. Tập 75 CV đã được dùng để phân tích lỗi trong quá trình hoàn thiện pipeline PaddleOCR. Khi diễn giải kết quả, đặc điểm này có ý nghĩa đối với việc ước lượng chất lượng trên CV mới hoặc tài liệu thực tế.
+
+\reportpage
+% Trang 6. Cơ sở lý thuyết
+\section{Cơ sở phương pháp}
+\subsection{Nhận dạng chữ và trích xuất có cấu trúc}
+OCR chuyển chữ từ ảnh thành chuỗi văn bản. Khi CV có cột bên hoặc nhiều vùng, vị trí tương đối cho phép phân biệt danh sách kỹ năng với mô tả kinh nghiệm dù hai vùng chứa cùng một tên công nghệ. Một mô hình thị giác--ngôn ngữ có thể thực hiện OCR theo yêu cầu hoặc sinh trực tiếp một đối tượng cấu trúc từ ảnh và câu lệnh. Mô hình PaddleOCR-VL~1.5 và GLM-OCR khoảng 0,9 tỷ tham số đều hướng tới bài toán hiểu tài liệu \cite{paddlepaper,glmreport}. GLM-OCR công bố thiết kế trích xuất thông tin bằng câu lệnh quy định mẫu JSON \cite{glmcard}.
+
+Schema quy định khóa bắt buộc, kiểu dữ liệu, và cấu trúc bản ghi lồng nhau. Cấu trúc hợp lệ giúp ứng dụng phía sau đọc được kết quả. Mức độ đúng của văn bản và việc ghép thuộc tính vẫn phải đo với nhãn tham chiếu. Với danh sách nhiều mục, bộ chấm nhận diện từng phần tử. Với bản ghi phức hợp, bộ chấm yêu cầu đồng thời nhiều thuộc tính.
+
+\subsection{Tinh chỉnh có giám sát và LoRA}
+Với ảnh $x$, chỉ dẫn $q$ và chuỗi JSON đích $y$, thực nghiệm tính hàm mất mát trên các token đáp án và token kết thúc. Các token ảnh và câu lệnh cung cấp ngữ cảnh để dự đoán $y$.
+\[
+\mathcal L_{\mathrm{SFT}}=-\frac{1}{|y|}\sum_{t=1}^{|y|}
+  \log p_\theta(y_t\mid x,q,y_{<t}).
+\]
+LoRA giữ nguyên ma trận trọng số nền $W_0\in\mathbb R^{d_{\mathrm{out}}\times d_{\mathrm{in}}}$ và học hai ma trận $A\in\mathbb R^{r\times d_{\mathrm{in}}}$, $B\in\mathbb R^{d_{\mathrm{out}}\times r}$ \cite{lora}. Đầu ra của lớp là $W_0h+(\alpha/r)BAh$. Với $r$ nhỏ, mỗi lớp chỉ cần cập nhật $r(d_{\mathrm{in}}+d_{\mathrm{out}})$ tham số. Gradient cập nhật $A$ và $B$, còn trọng số nền cung cấp đường truyền tín hiệu. Adapter được lưu riêng và gắn vào đúng phiên bản trọng số nền khi suy luận.
+
+\reportpage
+\subsection{QLoRA và các thành phần bộ nhớ}
+Dettmers và cộng sự lưu trọng số nền đóng băng ở dạng lượng tử hóa theo khối, rồi giải lượng tử hóa khối khi tính toán \cite[Sec.~2--3]{qlora}. Nếu $W_q$ là trọng số đã lượng tử hóa thì một lớp có dạng
+\[
+h'=\operatorname{dequant}(W_q)h+\frac{\alpha}{r}BAh .
+\]
+Gradient đi qua nhánh trọng số nền để tới các lớp trước và cập nhật các adapter. Trọng số nền vẫn đóng băng. Bài báo phân biệt định dạng lưu NF4 với kiểu tính toán BF16 dùng trong cấu hình mô tả. Ba thành phần tiết kiệm bộ nhớ gồm:
+
+\begin{itemize}
+\item \textbf{NF4 (NormalFloat 4 bit).} NF4 dùng 16 mức đại diện dựa trên các phân vị của phân phối chuẩn. Trọng số được chuẩn hóa theo hệ số của từng khối trước khi ánh xạ vào các mức. Cách chọn mức tận dụng nhiều giá trị gần tâm phân phối.
+\item \textbf{Double quantization.} Các hệ số tỷ lệ theo khối cũng chiếm bộ nhớ. QLoRA lượng tử hóa thêm nhóm hệ số này. Với kích thước khối và độ chính xác trong bài báo, chi phí hệ số giảm khoảng 0,373 bit trên mỗi tham số nền.
+\item \textbf{Paged optimizers.} Bộ tối ưu dùng bộ nhớ hợp nhất của NVIDIA cho trạng thái cập nhật. Khi bộ nhớ GPU tăng đột biến, các trang trạng thái có thể chuyển sang RAM và được nạp lại lúc cần. Việc chuyển trang có thể phát sinh chi phí truyền dữ liệu.
+\end{itemize}
+
+VRAM còn chứa activation, gradient và trạng thái bộ tối ưu. Kích thước ảnh, số trang, độ dài chuỗi và micro-batch ảnh hưởng đến activation. Gradient checkpointing tiết kiệm phần này bằng cách tính lại một số activation ở lượt truyền ngược. Số tham số adapter nhỏ chủ yếu làm giảm bộ nhớ gradient và trạng thái cập nhật.
+
+\textbf{Cấu hình thực nghiệm.} Hai mô hình khoảng 0,9 tỷ tham số dùng trọng số nền FP16 ở cả hai giai đoạn, đóng băng bộ mã hóa ảnh và lớp chiếu, dùng gradient checkpointing và chỉ train LoRA trong bộ giải mã. Bảng thông số ghi số đo trên RTX 4070 SUPER.
+
+\subsection{Gọi mô hình qua API}
+API nhận chỉ dẫn và ảnh, sau đó trả về kết quả và thông tin sử dụng như số token. Gemini hỗ trợ yêu cầu cấu trúc JSON dựa trên schema \cite{gemini,structured}. Trong bài tập, API tạo một đối tượng cho mỗi CV nhiều trang. Đây là đối chứng ở cấp hệ thống, với định dạng đầu vào và bộ chấm giống các phương án tự chạy. Chất lượng tổng thể bao gồm khả năng đọc chữ, trích trường và tuân thủ lược đồ theo cách từng hệ thống được triển khai.
+
+
+\reportpage
+% Trang 7. PaddleOCR
+\section{Thiết kế ba phương án}
+\subsection{PaddleOCR-VL 1.5, LoRA FP16 và quy tắc}
+Mô hình PaddleOCR-VL~1.5 của PaddlePaddle dùng revision \texttt{c58f4eb0888f3} \cite{paddlecard}. Adapter dùng trong đối chứng được khởi tạo mới từ trọng số công bố. LoRA gắn vào các phép chiếu Q, K, V, O của attention và \texttt{gate\_proj}, \texttt{up\_proj}, \texttt{down\_proj} của MLP. Bộ mã hóa ảnh và lớp chiếu ảnh được giữ cố định.
+
+Với CV ảnh, hai pipeline kết xuất PDF ở 150 DPI và chia trang theo cùng bộ phân vùng. PaddleOCR nhận câu lệnh \texttt{OCR:}, còn GLM-OCR nhận \texttt{Text Recognition:}. Cả hai tắt adapter khi nhận dạng chữ. Mỗi vùng giữ nguyên số trang và tọa độ để sắp xếp thứ tự đọc. Cả hai dùng cùng bước làm sạch văn bản OCR và nhận diện đề mục.
+
+\tabcap{Bảng 4. Các bước dùng chung trong đối chứng pipeline.}
+{\small
+\begin{tabularx}{\linewidth}{|L{3.25cm}|Y|}
+\hline
+\rowcolor{black!8}\textbf{Bước} & \textbf{Xử lý trên CV ảnh}\\\hline
+Đọc nội dung & Raster PDF theo thứ tự trang, nhận dạng chữ theo vùng và làm sạch chuỗi.\\\hline
+Dựng giá trị từ OCR & Gom dòng theo đề mục, lấy mẫu liên hệ và chuẩn hóa ngày tháng. Dựng đối tượng học vấn và kinh nghiệm từ các khối văn bản tương ứng.\\\hline
+Suy luận với adapter & Đưa ảnh các trang của một CV cho adapter EN để sinh đề xuất nhiều trường.\\\hline
+Đối chiếu và kiểm tra & Bổ sung kết quả chỉ khi có chứng cứ trong vùng OCR. Giữ đầu ra theo quy tắc khi đề xuất không dùng được, sau đó kiểm tra schema.\\\hline
+\end{tabularx}
+}\par\smallskip
+
+Quy tắc ưu tiên giá trị đọc được từ phần thích hợp của CV. Khi bổ sung một bản ghi, tên trường hoặc công ty và bằng cấp hoặc chức danh phải phù hợp với nhóm dòng. Các mốc thời gian cũng cần có chứng cứ trong nhóm tương ứng. Nếu OCR không thu được vùng chữ, pipeline dùng đầu ra trực tiếp sau khi kiểm tra lược đồ và chuẩn hóa danh sách kỹ năng.
+
+\reportpage
+% Trang 8. GLM-OCR và huấn luyện
+\subsection{GLM-OCR và huấn luyện LoRA FP16}
+Nhóm dùng trọng số công bố của GLM-OCR tại revision \texttt{2e85a62840cc} \cite{glmcard}. Mỗi mẫu ghép các ảnh trang theo thứ tự trong một lượt hội thoại, tiếp theo là câu lệnh và một JSON đích. Chương trình tăng số token ảnh theo số trang rồi nối đáp án. Gradient chỉ tính theo token JSON đích và dấu kết thúc. Các phép chiếu attention và MLP trong bộ giải mã gắn LoRA, gồm \texttt{q\_proj}, \texttt{k\_proj}, \texttt{v\_proj}, \texttt{o\_proj}, \texttt{gate\_up\_proj} và \texttt{down\_proj}. Khối ảnh được giữ cố định.
+
+\tabcap{Bảng 5. Cấu hình huấn luyện của hai adapter.}
+{\small
+\begin{tabularx}{\linewidth}{|Y|l|l|}
+\hline
+\rowcolor{black!8}\textbf{Thông số}&\textbf{PaddleOCR-VL 1.5}&\textbf{GLM-OCR}\\\hline
+Phương pháp SFT & LoRA & LoRA\\\hline
+Khởi tạo lượt SFT & Trọng số công bố & Trọng số công bố\\\hline
+Số mẫu, epoch của lượt này & 850 / 1 & 850 / 1\\\hline
+Batch hiệu dụng / seed & 4 / 42 & 4 / 42\\\hline
+Learning rate đỉnh & $5\times10^{-5}$ & $5\times10^{-5}$\\\hline
+LoRA rank / alpha / dropout & 16 / 32 / 0,05 & 16 / 32 / 0,05\\\hline
+Trọng số nền khi train / suy luận & FP16 / FP16 & FP16 / FP16\\\hline
+GPU & RTX 4070 SUPER & RTX 4070 SUPER\\\hline
+Số bước / thời gian, phút & \PaddleSteps{} / \PaddleMinutes & \GlmSteps{} / \GlmMinutes\\\hline
+Tham số LoRA cập nhật & \PaddleParams & \GlmParams\\\hline
+VRAM cấp phát / giữ chỗ đỉnh, GiB & \PaddleMemory{} / \PaddleReserved & \GlmMemory{} / \GlmReserved\\\hline
+Loss validation & \PaddleVal & \GlmVal\\\hline
+\end{tabularx}
+}\par\smallskip
+
+Cả hai lượt dùng AdamW, micro-batch 1 và tích lũy 4 mẫu, warmup khoảng 3\%, giảm learning rate theo cosine và giới hạn chuẩn gradient ở 1,0. Cùng JSON đích và hàm loss chỉ tính trên token đáp án và EOS. Chuỗi train dài nhất của PaddleOCR và GLM-OCR lần lượt là \PaddleSeq{} và \GlmSeq{} token, với ngưỡng 6.144. Tokenizer và cách biểu diễn ảnh khác nhau theo kiến trúc.
+
+\begin{center}
+\includegraphics[width=.90\linewidth,height=5.5cm,keepaspectratio]{loss_fp16.png}
+\end{center}
+\figcap{Hình 1. Loss huấn luyện FP16. Đường đậm là trung bình trượt 10 bước.}
+
+PyTorch đo bộ nhớ cấp phát cho tensor và bộ nhớ mà trình cấp phát giữ chỗ. Hai mức này được ghi riêng trong bảng. Số token ảnh lớn nhất trên một CV train là \PaddleImageMax{} với PaddleOCR và \GlmImageMax{} với GLM-OCR do bộ xử lý ảnh khác nhau.
+
+\reportpage
+% Trang 9. Gemini và giao thức đầu vào
+\subsection{Gemini 3.5 Flash-Lite qua API}
+Nhánh API dùng \texttt{gemini-3.5-flash-lite} ở gói miễn phí, với dịch vụ tiêu chuẩn. Mô tả model trong API ghi phiên bản \texttt{\GemVersion}. Mỗi yêu cầu mang một câu lệnh trích xuất và dữ liệu ảnh PNG của toàn bộ trang CV, theo đúng thứ tự tài liệu. Cấu hình đặt \texttt{application/json} và truyền schema dùng chung. Câu lệnh yêu cầu chép nội dung nguồn, dùng tên riêng nguyên văn và không thêm giá trị thiếu căn cứ. Cả ba mẫu thử validation đều trả về JSON hợp lệ trước khi khóa cấu hình.
+
+Ba phương án nhận ảnh kết xuất từ cùng PDF ở 150 DPI. Khi sinh trực tiếp, PaddleOCR và GLM-OCR dùng cùng chỉ dẫn, ngân sách $28\times28\times640$ điểm ảnh mỗi trang và giải mã tham lam tối đa 2.048 token. Khi OCR, hai pipeline dùng cùng ngân sách 1.003.520 điểm ảnh và giới hạn 768 token mỗi vùng. Gemini xử lý ảnh trong dịch vụ với temperature 0 và ngân sách tối đa 6.144 token đầu ra. Kết quả được ghép về đúng mã CV rồi kiểm tra bằng cùng lược đồ.
+
+\begin{center}
+\begin{tikzpicture}[
+ box/.style={draw=black!65,rounded corners=2pt,fill=black!4,align=center,text width=4.3cm,minimum height=1.25cm,font=\small},
+ centerbox/.style={box,text width=6.8cm,minimum height=.8cm},
+ line/.style={draw=black!75,line width=.6pt},
+ arrow/.style={line,-{Latex[length=1.9mm]}},
+]
+\node[centerbox] (a) at (0,0) {CV tiếng Anh, PDF ảnh 150 DPI};
+\node[box] (p) at (-5.2,-1.8) {PaddleOCR-VL + LoRA FP16\\OCR theo vùng và quy tắc};
+\node[box] (g) at (0,-1.8) {GLM-OCR + LoRA FP16\\OCR theo vùng và quy tắc};
+\node[box] (m) at (5.2,-1.8) {Gemini Flash-Lite\\API với JSON schema};
+\node[centerbox] (s) at (0,-3.6) {Kiểm tra JSON và chấm cùng 11 trường};
+\coordinate (split) at (0,-.8);
+\coordinate (join) at (0,-2.78);
+\draw[line] (a.south)--(split);
+\draw[arrow] (split)-|(p.north);
+\draw[arrow] (split)--(g.north);
+\draw[arrow] (split)-|(m.north);
+\draw[line] (p.south)|-(join);
+\draw[line] (g.south)--(join);
+\draw[line] (m.south)|-(join);
+\draw[arrow] (join)--(s.north);
+\end{tikzpicture}
+\end{center}
+\figcap{Hình 2. Ba phương án nhận cùng PDF và dùng cùng bộ chấm.}
+
+Hệ thống ghi thời điểm, số lượt thử, độ trễ, phiên bản model và số token do API trả về. Các CV hoàn tất được lưu theo mã để có thể chạy tiếp theo hạn mức của project \cite{gemini,quota}. Đối chứng này dùng lại phản hồi API đã thu thập cho đúng bộ PDF và lược đồ.
+
+Cả hai mô hình sinh trực tiếp từng CV bằng cùng câu lệnh. Hai lượt OCR theo vùng dùng trọng số FP16 và tắt adapter. Bộ hậu xử lý, chuẩn hóa và chấm điểm được áp dụng cố định.
+
+
+\reportpage
+% Trang 10. Giao thức chấm điểm
+\section{Đánh giá thực nghiệm}
+\subsection{Cách tính điểm}
+Đơn vị suy luận là một CV. Đơn vị so khớp là một phần tử bên trong từng trường. Giá trị đơn khác rỗng đóng góp một phần tử. Danh sách tên được tính theo từng mục. Với học vấn và kinh nghiệm, một bản ghi là bộ thuộc tính có thứ tự cố định. Bộ chấm giữ số lần xuất hiện của từng giá trị để tính đúng cả các mục trùng. Những thuộc tính lồng nhau được chấm riêng cho phần phân tích lỗi và chỉ cấp bản ghi được cộng vào F1 toàn bộ.
+
+Văn bản được đưa về Unicode NFC, chuẩn hóa khoảng trắng và chữ hoa thường. Điện thoại được quy về chữ số. Địa chỉ được chuẩn hóa với một số tên quốc gia tương đương. Ngày được đưa về độ chính xác cần thiết cho học vấn và kinh nghiệm. Mô tả dài được so khớp cả chuỗi sau chuẩn hóa. Giá trị thiếu ở cả dự đoán và nhãn không cộng thêm phần tử đúng. Khi JSON sai schema, dự đoán của CV được tính là rỗng để các giá trị bị bỏ sót vẫn tính vào recall.
+
+Gọi $TP$ là số phần tử khớp, $FP$ là số phần tử sai hoặc thừa và $FN$ là số phần tử nhãn bị bỏ sót. Các số đếm được cộng qua từng trường và từng CV để tính micro-F1 \cite{manning}
+\[
+P=\frac{TP}{TP+FP},\quad
+R=\frac{TP}{TP+FN},\quad
+F_{1,\mathrm{micro}}=\frac{2TP}{2TP+FP+FN}.
+\]
+Khớp toàn CV yêu cầu tất cả các trường khớp và JSON đạt schema. Hai độ đo vì thế phản ánh hai mức khác nhau. Micro-F1 có thể cao trong khi một CV còn một mục chứng chỉ bị sai. Số CV khớp toàn bộ sẽ giảm đúng một hồ sơ cho trường hợp đó.
+
+\subsection{Chỉ số và biến động theo mẫu}
+\tabcap{Bảng 6. Phép đo dùng để so sánh.}
+{\small
+\begin{tabularx}{\linewidth}{|L{3.45cm}|Y|}
+\hline
+\rowcolor{black!8}\textbf{Phép đo}&\textbf{Cách đọc}\\\hline
+Micro-F1 và F1 từng trường & Đo chất lượng phần tử, với kinh nghiệm và học vấn chấm ở cấp bản ghi.\\\hline
+JSON đúng schema và CV khớp toàn bộ & Đo chất lượng cấu trúc và mức độ đủ 11 trường trên từng CV.\\\hline
+Bootstrap có cặp & Lấy lại 75 mã với hoàn lại, giống nhau ở hai hệ thống, rồi tính chênh F1. Dùng 4.000 lượt và seed 42 \cite{efron}.\\\hline
+Độ trễ p50 và p95 & Tính từ cùng điểm bắt đầu xử lý PDF tới khi có JSON hợp lệ. Ghi số CV có số đo cho từng phương án.\\\hline
+\end{tabularx}
+}\par\smallskip
+
+Luật chấm giữ nguyên mẫu số của tập test khi một JSON lỗi. Khi một hệ thống trả về đối tượng rỗng hoặc không hợp lệ, toàn bộ phần tử nhãn của CV đó vẫn được tính vào số bỏ sót. Phần trích xuất được so sánh trên cùng tập test, còn thời gian phụ thuộc phần cứng, tốc độ mạng và giới hạn dịch vụ.
+
+
+\reportpage
+% Trang 11. Bảng kết quả
+\subsection{Kết quả tổng thể và theo trường}
+\tabcap{Bảng 7. So sánh pipeline hoàn chỉnh trên cùng 75 CV tiếng Anh. P, R và F1 tính theo \%.}
+{\small
+\begin{tabularx}{\linewidth}{|Y|r|r|r|}
+\hline
+\rowcolor{black!8}\textbf{Đại lượng}&\textbf{PaddleOCR}&\textbf{GLM-OCR}&\textbf{Gemini}\\\hline
+\TableOverall
+\end{tabularx}
+}\par\smallskip
+
+\tabcap{Bảng 8. F1 theo trường. Đơn vị \%.}
+{\small
+\begin{tabularx}{\linewidth}{|Y|r|r|r|}
+\hline
+\rowcolor{black!8}\textbf{Trường}&\textbf{PaddleOCR}&\textbf{GLM-OCR}&\textbf{Gemini}\\\hline
+\TableFields
+\end{tabularx}
+}\par\smallskip
+
+PaddleOCR và GLM-OCR lần lượt đạt \PaddleF\% và \GlmF\% micro-F1. Cả hai trả được JSON đúng schema trên 75/75 CV. PaddleOCR khớp toàn bộ 37 CV, còn GLM-OCR khớp 30. Điểm theo trường cho thấy GLM-OCR nhỉnh hơn ở kỹ năng, còn PaddleOCR đạt F1 học vấn và kinh nghiệm cao hơn. Gemini là mốc API có ràng buộc schema ở cấp dịch vụ.
+
+\reportpage
+\subsection{Phân tích lỗi và chênh lệch có cặp}
+Bootstrap lấy cùng tập mã CV cho hai pipeline ở mỗi lần lặp \cite{efron}. Chênh lệch PaddleOCR trừ GLM-OCR là \PipelineGap{} điểm phần trăm. Khoảng 95\% từ \PipelineCI{} chứa 0, nên chưa đủ cơ sở kết luận một pipeline có micro-F1 cao hơn trên tập đánh giá này.
+
+\tabcap{Bảng 9. Phép thử chẩn đoán khi chấm JSON sinh trực tiếp trên 75 CV.}
+{\small
+\begin{tabularx}{\linewidth}{|Y|r|r|r|}
+\hline
+\rowcolor{black!8}\textbf{Adapter LoRA FP16}&\textbf{Micro-F1 (\%)}&\textbf{Đúng schema}&\textbf{TP}\\\hline
+\TableDirect
+\end{tabularx}
+}\par\smallskip
+
+Phép thử đưa ảnh các trang và câu lệnh vào mô hình rồi chấm JSON sinh ra trước khi dùng OCR theo vùng và hậu xử lý. Với PaddleOCR, chỉ 4/75 CV đạt schema và tổng cộng 26 phần tử khớp trên toàn tập. Bộ chấm coi 71 đầu ra sai schema là dự đoán rỗng, nên toàn bộ phần tử nhãn tương ứng được tính vào số bỏ sót. Điểm pipeline ở Bảng~7 đo kết quả cuối mà hệ thống trả về sau các bước xử lý.
+
+\textbf{Ví dụ kiểm tra.} Với CV tổng hợp \texttt{r00015}, nhãn có 9 mục kỹ năng. PaddleOCR sinh JSON sai schema nên bộ chấm ghi 0 mục khớp. Sau OCR theo vùng và hậu xử lý, pipeline PaddleOCR khớp 9/9 kỹ năng, còn pipeline GLM-OCR khớp 6/9. Cả hai pipeline khớp 4/4 bản ghi kinh nghiệm trên CV này. Ví dụ cho thấy lỗi cấu trúc của đầu ra trực tiếp và việc bỏ sót mục trong pipeline cần được kiểm tra riêng.
+
+\subsection{Thời gian xử lý và chi phí API}
+\tabcap{Bảng 10. Độ trễ của các lượt chạy có số đo trực tiếp. Đơn vị giây trên CV.}
+{\small
+\begin{tabularx}{\linewidth}{|Y|r|r|r|}
+\hline
+\rowcolor{black!8}\textbf{Phương án}&\textbf{CV hợp lệ có số đo}&\textbf{p50}&\textbf{p95}\\\hline
+\TableLatency
+\end{tabularx}
+}\par\smallskip
+
+Gemini chạy qua API tiêu chuẩn của gói miễn phí. Tài liệu của Google mô tả hạn mức theo mô hình và project \cite{quota}.
+
+Độ trễ Gemini tính từ lúc đọc từng PDF đến khi có JSON hợp lệ, bao gồm thời gian mạng. Hai pipeline cục bộ gom vùng theo batch, nên hiện chỉ có số đo đầu cuối theo từng CV cho Gemini.
+
+\reportpage
+% Trang 13. Giới hạn và tái lập
+\section{Thảo luận và tái lập}
+\subsection{Phạm vi hiệu lực của kết quả}
+Phép thử sinh trực tiếp so hai mô hình sau một epoch LoRA FP16, với cùng đầu vào và cách kiểm tra JSON. Bảng pipeline đo thêm ảnh hưởng của OCR và đối chiếu theo chứng cứ. Trọng số tiền huấn luyện, kiến trúc, tokenizer, template hội thoại và số tham số LoRA vẫn khác nhau giữa hai mô hình. Gemini là đối chứng chất lượng ở cấp hệ thống dùng API có ràng buộc lược đồ.
+
+Tập đánh giá có ba dạng bố cục, hồ sơ IT tổng hợp và phần lớn là tài liệu hai trang. Các CV thực tế có thể thêm chất lượng scan thấp, font khác, mục tự do, hoặc thông tin không có tiêu đề rõ ràng. Ngoài ra, phép khớp toàn chuỗi phản ánh mức độ tái tạo văn bản. Một lỗi một ký tự trong mô tả dài có thể khiến cả bản ghi kinh nghiệm bị chấm sai dù công ty và thời gian vẫn đúng. Điểm từng thuộc tính giúp giải thích kiểu sai khác đó.
+
+\subsection{Các thông tin cần lưu để tái lập}
+Nguồn dữ liệu, phiên bản mô hình, checksum adapter, danh sách mã từng split, ảnh test và nhãn giúp xác định chính xác mỗi lượt. Với hai mô hình chạy cục bộ, ghi kiểu dữ liệu, bộ nhớ đỉnh và GPU giúp đọc kết quả thời gian đúng bối cảnh. Với Gemini, phiên bản dịch vụ và số token nằm trong phản hồi. Bảng dưới liệt kê các thông tin chính có thể dùng để tái lập phép chấm.
+
+\tabcap{Bảng 11. Nguồn truy vết của thực nghiệm.}
+{\small
+\begin{tabularx}{\linewidth}{|L{3.2cm}|Y|}
+\hline
+\rowcolor{black!8}\textbf{Thông tin}&\textbf{Dấu vết đối chiếu}\\\hline
+Resume Parsing Vision & Revision khóa tại \texttt{3c254be39d45} và mã của 850 train, 75 validation, 75 test.\\\hline
+PDF test & 75 PDF ảnh, mô tả bố cục, số trang, SHA-256 từng tệp, và nhãn 11 trường.\\\hline
+Adapter PaddleOCR và GLM-OCR & SHA-256 adapter PaddleOCR bắt đầu \texttt{\PaddleChecksum}, adapter GLM-OCR bắt đầu \texttt{\GlmChecksum}. Bảng~5 ghi cấu hình SFT. Mỗi lượt lưu cấu hình suy luận, mã CV và kết quả validation.\\\hline
+Đối chứng Gemini và bộ chấm & Version API \texttt{\GemVersion}, phản hồi gắn mã CV và thống kê token. Bộ chấm dùng một lược đồ và một phép chuẩn hóa.\\\hline
+\end{tabularx}
+}\par\smallskip
+
+\subsection{Kết luận}
+Hai pipeline cục bộ dùng LoRA với trọng số nền FP16 và đạt \PaddleF\% với PaddleOCR-VL~1.5, \GlmF\% với GLM-OCR trên 75 CV. Kết quả phù hợp với mức chênh nhỏ trên tập đánh giá. Cả hai xuất JSON đúng schema trên toàn bộ 75 CV khi dùng pipeline. Gemini đạt \GemF\% trong phép chấm API. Mức cấp phát đỉnh của hai lượt huấn luyện nằm trong dung lượng GPU thử nghiệm.
+
+Khi áp dụng kết quả này để chọn phương án triển khai, có thể cân nhắc đồng thời chất lượng trường cần dùng, quyền kiểm soát dữ liệu và tài nguyên sẵn có. Đánh giá trên một tập CV độc lập với quá trình chỉnh pipeline sẽ giúp kiểm tra độ ổn định ngoài ba bố cục đã khảo sát.
+
+\reportpage
+% Trang 14. Tài liệu tham khảo
+\phantomsection
+\addcontentsline{toc}{section}{Tài liệu tham khảo}
+\begin{thebibliography}{10}
+\bibitem{resumebench}
+Z. Ling, H. Zhang, J. Cui, Z. Wu, X. Sun, G. Li và X. He.
+\textit{Beyond Human Labels: A Multi-Linguistic Auto-Generated Benchmark for Evaluating Large Language Models on Resume Parsing}.
+EMNLP, tr. 31919--31945, 2025. \href{https://aclanthology.org/2025.emnlp-main.1626/}{ACL Anthology}.
+
+\bibitem{resumevision}
+sukhrobnurali. \textit{Resume Parsing Vision}. Hugging Face Datasets, dữ liệu CV tiếng Anh tổng hợp, CC BY 4.0.
+\href{https://huggingface.co/datasets/sukhrobnurali/resume-parsing-vision/commit/3c254be39d45f69c6e20bfb325b4e6ccb3b5e393}{Revision thực nghiệm}.
+
+\bibitem{paddlepaper}
+C. Cui và cộng sự. \textit{PaddleOCR-VL-1.5: Towards a Multi-Task 0.9B VLM for Robust In-the-Wild Document Parsing}. Báo cáo kỹ thuật arXiv:2601.21957, 2026. \href{https://arxiv.org/abs/2601.21957}{arXiv}.
+
+\bibitem{glmreport}
+S. Duan và cộng sự. \textit{GLM-OCR Technical Report}. Báo cáo kỹ thuật arXiv:2603.10910, 2026. \href{https://arxiv.org/abs/2603.10910}{arXiv}.
+
+\bibitem{glmcard}
+Z.ai. \textit{GLM-OCR}. Trọng số công bố và tài liệu trích xuất thông tin.
+\href{https://huggingface.co/zai-org/GLM-OCR/tree/2e85a62840ccac27daa451df36c736c4636b8628}{Revision thực nghiệm}.
+\href{https://github.com/zai-org/GLM-OCR/blob/main/examples/finetune/README.md}{Hướng dẫn SFT}.
+
+\bibitem{lora}
+E. J. Hu và cộng sự. \textit{LoRA: Low-Rank Adaptation of Large Language Models}. ICLR, 2022.
+\href{https://openreview.net/pdf?id=nZeVKeeFYf9}{OpenReview}.
+
+\bibitem{qlora}
+T. Dettmers, A. Pagnoni, A. Holtzman và L. Zettlemoyer. \textit{QLoRA: Efficient Finetuning of Quantized LLMs}. NeurIPS, tập 36, 2023. \href{https://arxiv.org/pdf/2305.14314}{Toàn văn arXiv:2305.14314}.
+\href{https://proceedings.neurips.cc/paper_files/paper/2023/hash/1feb87871436031bdc0f2beaa62a049b-Abstract-Conference.html}{NeurIPS Proceedings}.
+
+\bibitem{gemini}
+Google. \textit{Gemini 3.5 Flash-Lite}. Tài liệu model, tham số đầu vào và biểu giá Gemini API.
+\href{https://aistudio.google.com/docs/models/gemini-3.5-flash-lite}{Google AI Studio}.
+
+\bibitem{structured}
+Google. \textit{Structured outputs}. Tài liệu cấu hình JSON schema cho Gemini API.
+\href{https://aistudio.google.com/docs/structured-output}{Google AI Studio}.
+
+\bibitem{paddlecard}
+PaddlePaddle. \textit{PaddleOCR-VL-1.5}. Trọng số và tài liệu model công bố, Apache 2.0.
+\href{https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.5/tree/c58f4eb0888f3eef2be7a5e9b093476b27f4af51}{Revision thực nghiệm}.
+
+\bibitem{quota}
+Google. \textit{Gemini API rate limits}. Hạn mức theo model và project.
+\href{https://aistudio.google.com/docs/rate-limits}{Google AI Studio}.
+
+\bibitem{manning}
+C. D. Manning, P. Raghavan và H. Schütze. \textit{Introduction to Information Retrieval}. Cambridge University Press, 2008, mục 8.3.
+\href{https://nlp.stanford.edu/IR-book/pdf/08eval.pdf\#page=7}{Bản trực tuyến}.
+
+\bibitem{efron}
+B. Efron. \textit{Bootstrap Methods: Another Look at the Jackknife}. The Annals of Statistics, tập 7, số 1, tr. 1--26, 1979.
+\href{https://doi.org/10.1214/aos/1176344552}{DOI: 10.1214/aos/1176344552}.
+\end{thebibliography}
+\end{document}
+

@@ -1,0 +1,177 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "versions": [
+    "gemini-3.5-flash-lite"
+  ],
+  "examples": 75,
+  "schema": {
+    "type": "object",
+    "properties": {
+      "full_name": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "email": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "phone": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "address": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "professional_summary": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "skills": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "projects": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "certifications": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "languages": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "education": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "school": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "degree": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "major": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "start_date": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "end_date": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "school",
+            "degree",
+            "major",
+            "start_date",
+            "end_date"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "experience": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "company": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "title": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "start_date": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "end_date": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "description": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "company",
+            "title",
+            "start_date",
+            "end_date",
+            "description"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "full_name",
+      "email",
+      "phone",
+      "address",
+      "professional_summary",
+      "skills",
+      "projects",
+      "certifications",
+      "languages",
+      "education",
+      "experience"
+    ],
+    "additionalProperties": false
+  },
+  "temperature": 0.0,
+  "dpi": 150,
+  "service_tier": "standard",
+  "descriptor_version": "3.5-flash-lite-07-2026",
+  "project_tier": "free (provided project)"
+}
